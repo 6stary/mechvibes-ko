@@ -141,7 +141,7 @@ fn main() -> io::Result<()> {
         // Set application metadata
         res.set("ProductName", "Mechvibes");
         res.set("FileDescription", "Mechvibes - Interactive Sound Simulator");
-        res.set("CompanyName", "Hai Nguyen");
+        res.set("CompanyName", "6stary (unofficial Korean build)");
         res.set("LegalCopyright", "Copyright (C) 2026 Hai Nguyen");
 
         // Compile the resource file
