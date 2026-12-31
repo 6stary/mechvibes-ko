@@ -70,7 +70,7 @@ zone! {
         // to agree with the noun's number, which one template cannot do. The
         // Spanish wording is a label instead ("Selección: 2 teclados"), so the
         // template holds the count and the noun and nothing that inflects.
-        selected_summary: "{} {} Selected", "已选择 {} 个{}", "Selección: {} {}", "{} {} seçili", "{} {} 선택됨",
+        selected_summary: "{} {} Selected", "已选择 {} 个{}", "Selección: {} {}", "{} {} seçili", "{}개 {} 선택됨",
 
         // ----- The device-type line under a device's name: a stand-alone label -----
         type_keyboard: "Keyboard", "键盘", "Teclado", "Klavye", "키보드",

@@ -1036,6 +1036,12 @@ fn map_vkey_to_code(vkey: u16, scancode: u16, is_e0: bool) -> Option<String> {
         VK_RCONTROL => "ControlRight",
         VK_LMENU => "AltLeft",
         VK_RMENU => "AltRight",
+        // Korean keyboards: 한/영 sits where Right Alt is and 한자 where Right
+        // Ctrl is, but Windows reports them with their own VKeys. They take the
+        // codes of the keys they replace because no sound pack defines
+        // `Lang1`/`Lang2`, so those codes would still be silent.
+        VK_HANGUL => "AltRight",
+        VK_HANJA => "ControlRight",
         VK_SHIFT => {
             if scancode == 0x36 {
                 "ShiftRight"
@@ -1084,6 +1090,34 @@ fn map_vkey_to_code(vkey: u16, scancode: u16, is_e0: bool) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The scan code differs by keyboard (E0 38 / E0 1D when the key doubles as
+    /// Right Alt / Right Ctrl, 72 / 71 or F2 / F1 when it is its own key), so
+    /// the VKey alone has to decide.
+    #[test]
+    fn korean_hangul_and_hanja_keys_have_a_sound() {
+        for (vkey, code, scancodes) in [
+            (0x15, "AltRight", [(0x38, true), (0x72, false), (0xf2, false)]),
+            (0x19, "ControlRight", [(0x1d, true), (0x71, false), (0xf1, false)]),
+        ] {
+            for (scancode, is_e0) in scancodes {
+                assert_eq!(
+                    map_vkey_to_code(vkey, scancode, is_e0).as_deref(),
+                    Some(code),
+                    "vkey {vkey:#x} scancode {scancode:#x}"
+                );
+            }
+        }
+    }
+
+    /// Some Korean keyboards send only a release for 한/영, never a press. Every
+    /// tap must still play, not just the first.
+    #[test]
+    fn a_hangul_key_that_only_sends_releases_plays_every_time() {
+        let code = map_vkey_to_code(0x15, 0xf2, false).expect("한/영 is mapped");
+        let tap = [(code.clone(), true), (code.clone(), false)];
+        assert_eq!(emitted(&[(code.as_str(), true), (code.as_str(), true)]), [tap.clone(), tap].concat());
+    }
 
     /// Replays a sequence of `(code, is_up)` transitions and returns what the
     /// sink would emit, as `(code, is_down)` pairs - the same order and

@@ -78,7 +78,16 @@ pub fn Header() -> Element {
 
         // The `@font-face` rules live in their own static `<style>` (see
         // `lato_font_faces_css`); only the rule that applies them is here.
-        let font_css = "body { font-family: \"Lato\", sans-serif; }";
+        // Lato has no Hangul. Korean gets its own fallbacks, and lines that
+        // break between words instead of in the middle of one. Only for Korean:
+        // these fonts would draw Chinese with Korean glyph shapes.
+        let font_css = if
+            crate::i18n::resolve(config().language) == crate::i18n::Language::Ko
+        {
+            "body { font-family: \"Lato\", \"Pretendard\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", \"Noto Sans KR\", \"Noto Sans CJK KR\", sans-serif; word-break: keep-all; overflow-wrap: break-word; }"
+        } else {
+            "body { font-family: \"Lato\", sans-serif; }"
+        };
 
         // Get custom theme CSS if current theme is custom
         let custom_theme_css = if let Theme::Custom(theme_id) = &theme() {

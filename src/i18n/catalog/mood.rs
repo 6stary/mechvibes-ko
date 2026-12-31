@@ -18,8 +18,8 @@ zone! {
     /// Every string the Mood page shows, plus the ten built-in ambiences.
     MoodStrings {
         // ----- Page header -----
-        page_title: "Mood", "氛围", "Ambiente", "Ortam", "분위기",
-        page_subtitle: "Ambient sounds to set the perfect atmosphere", "营造完美氛围的环境音效", "Sonidos ambientales para crear la atmósfera perfecta", "Ortam sesleriyle istediğiniz atmosferi oluşturun", "배경음으로 원하는 분위기를 만들어 보세요",
+        page_title: "Mood", "氛围", "Ambiente", "Ortam", "배경음",
+        page_subtitle: "Ambient sounds to set the perfect atmosphere", "营造完美氛围的环境音效", "Sonidos ambientales para crear la atmósfera perfecta", "Ortam sesleriyle istediğiniz atmosferi oluşturun", "빗소리, 카페 소리로 원하는 분위기를 만들어 보세요",
 
         // ----- The mixer -----
         mixer_title: "Ambiance sounds", "环境音效", "Sonidos ambientales", "Ortam sesleri", "배경음",

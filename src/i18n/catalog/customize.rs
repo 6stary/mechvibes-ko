@@ -33,7 +33,7 @@ zone! {
         find_more: "Find more", "发现更多", "Ver más", "Tema bul", "더 찾아보기",
         theme_mode_light: "Light", "浅色", "Claro", "Açık", "라이트",
         theme_mode_dark: "Dark", "深色", "Oscuro", "Koyu", "다크",
-        theme_mode_system: "System", "跟随系统", "Sistema", "Sistem", "시스템 설정 따르기",
+        theme_mode_system: "System", "跟随系统", "Sistema", "Sistem", "시스템",
 
         // ---- The Themes tab ----
         themes_intro: "A theme is a whole look: colors, logo and background. Put one on, then change any part in the Colors, Logo and Background tabs.",

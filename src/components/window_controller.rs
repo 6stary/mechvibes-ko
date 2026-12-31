@@ -240,7 +240,7 @@ pub fn WindowController() -> Element {
                         });
                     }
                     TrayMessage::OpenGitHub => {
-                        let url = "https://github.com/hainguyents13/mechvibes";
+                        let url = "https://github.com/6stary/mechvibes-ko";
                         if let Err(e) = open::that(url) {
                             always_eprint!("❌ Failed to open GitHub URL: {}", e);
                         } else {

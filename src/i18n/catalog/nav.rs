@@ -12,7 +12,7 @@ zone! {
         home: "Home", "首页", "Inicio", "Ana sayfa", "홈",
         soundpacks: "Sound packs", "音效包", "Paquetes", "Ses paketleri", "사운드 팩",
         customize: "Customize", "自定义", "Personalizar", "Özelleştir", "꾸미기",
-        mood: "Mood", "氛围", "Ambiente", "Ortam", "분위기",
+        mood: "Mood", "氛围", "Ambiente", "Ortam", "배경음",
         settings: "Settings", "设置", "Ajustes", "Ayarlar", "설정",
     }
 }

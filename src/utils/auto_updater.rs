@@ -17,8 +17,8 @@ use std::fmt;
 use tokio::time::{ interval, Duration as TokioDuration };
 
 // Fixed repository information
-const REPO_OWNER: &str = "hainguyents13";
-const REPO_NAME: &str = "mechvibes";
+const REPO_OWNER: &str = "6stary";
+const REPO_NAME: &str = "mechvibes-ko";
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct UpdateInfo {
@@ -1086,7 +1086,7 @@ mod tests {
     #[test]
     fn the_tag_is_read_from_the_latest_release_redirect() {
         assert_eq!(
-            tag_from_release_url("https://github.com/hainguyents13/mechvibes/releases/tag/v3.5.6"),
+            tag_from_release_url("https://github.com/6stary/mechvibes-ko/releases/tag/v3.5.6"),
             Some("v3.5.6")
         );
         assert_eq!(tag_from_release_url("https://github.com/o/r/releases/tag/v1.0.0?x=1"), Some("v1.0.0"));
@@ -1099,13 +1099,13 @@ mod tests {
     /// included.
     const EXPANDED_ASSETS: &str =
         r#"
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/mechvibes-3.5.6-macos-arm64.dmg" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/mechvibes-3.5.6-macos-x86_64.dmg" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/Mechvibes-3.5.6-Setup-x64.exe" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/mechvibes-3.5.6-x86_64.AppImage" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/mechvibes_3.5.6_amd64.deb" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/releases/download/v3.5.6/SHA256SUMS.txt" rel="nofollow" data-turbo="false" class="wb-break-all">
-          <a href="/hainguyents13/mechvibes/archive/refs/tags/v3.5.6.zip" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/mechvibes-3.5.6-macos-arm64.dmg" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/mechvibes-3.5.6-macos-x86_64.dmg" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/Mechvibes-3.5.6-Setup-x64.exe" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/mechvibes-3.5.6-x86_64.AppImage" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/mechvibes_3.5.6_amd64.deb" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/releases/download/v3.5.6/SHA256SUMS.txt" rel="nofollow" data-turbo="false" class="wb-break-all">
+          <a href="/6stary/mechvibes-ko/archive/refs/tags/v3.5.6.zip" rel="nofollow" data-turbo="false" class="wb-break-all">
           <a href="/someone-else/mechvibes/releases/download/v3.5.6/Evil-Setup-x64.exe" rel="nofollow">
         "#;
 
@@ -1130,7 +1130,7 @@ mod tests {
         assert_eq!(
             find_download_url_for(InstallKind::Windows, &assets).as_deref(),
             Some(
-                "https://github.com/hainguyents13/mechvibes/releases/download/v3.5.6/Mechvibes-3.5.6-Setup-x64.exe"
+                "https://github.com/6stary/mechvibes-ko/releases/download/v3.5.6/Mechvibes-3.5.6-Setup-x64.exe"
             )
         );
     }
@@ -1144,7 +1144,7 @@ mod tests {
     fn releases_page_url_points_at_the_tag() {
         assert_eq!(
             AutoUpdater::releases_page_url("0.7.0"),
-            "https://github.com/hainguyents13/mechvibes/releases/tag/v0.7.0"
+            "https://github.com/6stary/mechvibes-ko/releases/tag/v0.7.0"
         );
     }
 

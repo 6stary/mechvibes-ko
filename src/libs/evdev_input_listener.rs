@@ -441,6 +441,10 @@ fn map_evdev_keycode(key: evdev::KeyCode) -> &'static str {
         KeyCode::KEY_RIGHTCTRL => "ControlRight",
         KeyCode::KEY_LEFTALT => "AltLeft",
         KeyCode::KEY_RIGHTALT => "AltRight",
+        // Korean 한/영 and 한자 keys: see `map_vkey_to_code` in
+        // `rawinput_listener.rs` for why they share these codes.
+        KeyCode::KEY_HANGEUL => "AltRight",
+        KeyCode::KEY_HANJA => "ControlRight",
         KeyCode::KEY_LEFTMETA => "MetaLeft",
         KeyCode::KEY_RIGHTMETA => "MetaRight",
 
@@ -552,6 +556,16 @@ mod tests {
     }
 
     /// Codes with no table entry are dropped instead of being sent as "".
+    #[test]
+    fn korean_hangul_and_hanja_keys_have_a_sound() {
+        let (mut router, keyboard_rx, _mouse_rx, _hotkey_rx) = router();
+
+        router.handle_key_event(KeyCode::KEY_HANGEUL.0, 1);
+        router.handle_key_event(KeyCode::KEY_HANJA.0, 1);
+
+        assert_eq!(drain(&keyboard_rx), vec!["AltRight", "ControlRight"]);
+    }
+
     #[test]
     fn unmapped_keys_are_dropped() {
         let (mut router, keyboard_rx, mouse_rx, _hotkey_rx) = router();

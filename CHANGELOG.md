@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 한국어판 (mechvibes-ko)
+
+- **한국어 화면.** boranseason님의 번역(원본 PR 247)을 가져와 어색한 문구를 다듬었습니다.
+- **한/영 키와 한자 키에서 소리가 납니다.** Windows와 Linux에서 두 키는 인식되지 않아 소리가 없었습니다. 각각 오른쪽 Alt, 오른쪽 Ctrl 소리를 씁니다.
+- **한글 글꼴과 줄바꿈.** 한국어 화면에서 한글 글꼴을 우선 쓰고 단어 중간에서 줄이 바뀌지 않습니다.
+- **업데이트는 이 저장소에서 확인합니다.** 원본 버전으로 덮어쓰지 않습니다.
+
 ### Fixed
 
 - **Scrolling is silent again with the built-in mouse packs.** The scroll sound added to Chat, Ping, Vibrate and Wooden in 3.5.13 came from their click sounds, so scrolling sounded like clicking. Clicks sound the same as before, and a custom pack with its own scroll sound still plays it. (#233)

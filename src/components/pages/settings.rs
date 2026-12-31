@@ -579,7 +579,7 @@ pub fn SettingsPage() -> Element {
                         }
                         div {
                           a {
-                            href: "https://github.com/hainguyents13/mechvibes/releases/tag/v{saved.latest_version}",
+                            href: "https://github.com/6stary/mechvibes-ko/releases/tag/v{saved.latest_version}",
                             target: "_blank",
                             class: "link link-hover text-xs text-base-content/70",
                             "{strings.settings.view_release_notes}"

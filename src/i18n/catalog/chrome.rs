@@ -18,7 +18,7 @@ zone! {
     ChromeStrings {
         // Title bar. `Minimize`, `Hide to tray` and `Quit` are tooltips, and the
         // bar has no room to spare: keep these to one short word or phrase.
-        new_version_available: "New version {} available!", "新版本 {} 可用！", "¡Nueva versión {} disponible!", "Yeni sürüm {} çıktı!", "새 버전 {}을 사용할 수 있습니다!",
+        new_version_available: "New version {} available!", "新版本 {} 可用！", "¡Nueva versión {} disponible!", "Yeni sürüm {} çıktı!", "새 버전이 나왔습니다: {}",
         minimize: "Minimize", "最小化", "Minimizar", "Simge durumuna küçült", "최소화",
         hide_to_tray: "Hide to tray", "隐藏到托盘", "Ocultar en la bandeja", "Sistem tepsisine gizle", "시스템 트레이에 숨기기",
         quit: "Quit", "退出", "Salir", "Çıkış", "종료",

@@ -12,8 +12,8 @@
 
 #define MyAppName "Mechvibes"
 #define MyAppVersion AppVersion
-#define MyAppPublisher "Hai Nguyen"
-#define MyAppURL "https://github.com/hainguyents13/mechvibes"
+#define MyAppPublisher "6stary (unofficial Korean build)"
+#define MyAppURL "https://github.com/6stary/mechvibes-ko"
 #define MyAppExeName "mechvibes.exe"
 #define MyAppId "{{8B5F5E5E-5E5E-5E5E-5E5E-5E5E5E5E5E5E}"
 ; Windows version resources take numbers only, so a "-beta" suffix is dropped.
