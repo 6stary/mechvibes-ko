@@ -197,7 +197,7 @@ mod tests {
         assert_eq!(fill(KO.all_devices, &[&KO.keyboard_other]), "모든 키보드");
         assert_eq!(fill(KO.selected_summary, &[&2, &KO.keyboard_other]), "2개 키보드 선택됨");
         assert_eq!(fill(KO.all_devices, &[&KO.mouse_other]), "모든 마우스");
-        assert_eq!(fill(KO.selected_summary, &[&2, &KO.mouse_other]), "2 마우스 선택됨");
+        assert_eq!(fill(KO.selected_summary, &[&2, &KO.mouse_other]), "2개 마우스 선택됨");
         let spanish_one = fill(ES.selected_summary, &[&1, &plural(ES.mouse_one, ES.mouse_other, 1)]);
         let spanish_two = fill(ES.selected_summary, &[&2, &plural(ES.mouse_one, ES.mouse_other, 2)]);
         assert_eq!(spanish_one, "Selección: 1 ratón");
